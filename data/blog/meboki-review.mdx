@@ -1,0 +1,109 @@
+---
+title: "Meboki: an Open-Source Grammarly Alternative for Mac, Compared with Harper and Refine"
+summary: "A nice open-source grammar checker that uses local AI models and all text stays on your Mac."
+date: "2026-12-02"
+tags: ["application"]
+draft: false
+authors: ['default']
+---
+
+# Meboki: an Open-Source Grammarly Alternative for Mac, Compared with Harper and Refine
+
+Grammarly is a good product. It catches a lot, it works almost everywhere, and its tone and rewrite features go further than any of the tools below. But a growing number of people go looking for apps like Grammarly for three reasons:
+
+1. **Privacy.** Grammarly checks your text on its own servers. If you write contracts, medical notes, client emails or anything under NDA, that's a problem for you or your employer.
+2. **Price.** Grammarly Pro is a subscription: $30 a month, or $144 a year. There's no way to buy it once.
+3. **It needs the internet and an account.** On a plane or a bad connection, it stops working.
+
+Meboki is a newer grammar checker for Mac built around exactly those three complaints: it fixes your English in every app without sending a word anywhere. Below: what it does, what's free, where it falls short, and how it stacks up against two other Grammarly competitors on the Mac, Harper and Refine.
+
+## What Meboki is
+
+Meboki is a grammar and spelling checker for macOS. It puts a wavy underline under mistakes in the apps you already use (Mail, Messages, Notes, Slack, Notion, Safari, Chrome, Gmail, Google Docs, Pages, LibreOffice Writer and others), and you fix them from a small card: Return applies every fix, Shift-Return applies one, Tab skips.
+
+The key difference from Grammarly is where the checking happens. Meboki runs an open-source AI language model, Google's Gemma 4 by default, **on your Mac**. It uses a bundled llama.cpp server that only listens on your own machine. Your text never goes to a server, there's no account, and there's no telemetry. After a one-time model download, it works fully offline, which makes it a real offline grammar checker rather than one that "mostly" works without a connection.
+
+You can pick other local models too (Qwen3.5 4B, Llama 3.1 8B, or the smaller Gemma 4 E2B for 8 GB Macs). If you'd rather use a cloud model, you can add your own OpenRouter or OpenAI API key. That's opt-in, and it's off unless you turn it on.
+
+A few details matter more than they sound. A grammar checker that "fixes" things that were right is worse than useless, so Meboki leaves names, @mentions, URLs, code and emoji exactly as written. It also has a casual mode so it doesn't turn your Slack messages into formal letters.
+
+## Open source, and what's actually free
+
+Meboki is an **open-source Grammarly alternative**: the full source code is on GitHub under GPL-3.0. You can read exactly what happens to your text, change it, and build the app yourself for free. That's the honest version of "free": if you're comfortable with Xcode, every feature costs nothing.
+
+For everyone else, the signed, ready-to-run app works like this:
+
+- **7-day free trial of everything.** Only days you actually check text count, so installing it and forgetting about it doesn't burn your trial.
+- **After that, a free mode that doesn't expire.** You press ⌃⌥G in any text field and Meboki checks it. You keep every local model, your own API keys, Apply, Apply all, Ignore, and every privacy setting.
+- **A one-time licence ($39 per Mac)** turns the automatic check back on (underlines as you type) and unlocks the extra popup styles and check settings. No subscription, and updates are included.
+
+So if you're after a **free Grammarly alternative**, the free mode is a real one, not a crippled demo: the same model, the same fixes, the same privacy. You just trigger it with a hotkey instead of having it watch as you type.
+
+## Meboki vs Harper
+
+[Harper](https://writewithharper.com/) is the open-source grammar checker from Automattic (the company behind WordPress.com). If you've been searching for a Harper grammar checker review, here's the short version: it's excellent at what it does, and it's completely free.
+
+The big difference is how they check:
+
+- **Harper uses hand-written rules.** Its site says suggestions arrive in under 10 milliseconds, and it's tiny. A rule catches exactly the pattern it was written for, every time, and never invents anything.
+- **Meboki uses a language model.** It reads the whole sentence, so it can catch mistakes no rule describes: a correctly spelled wrong word, a tense that doesn't match, a missing word. The cost is speed (about a second per paragraph on Apple Silicon) and memory (the model is 2.7 to 4.9 GB, unloaded when idle).
+
+On a plain typo, both do fine. Run the same text from Harper's own demo through each and both catch "rnning" and "a editor". Harper shows a few spelling candidates for you to choose from; Meboki picks the one that fits and applies it with one key. The gap shows on mistakes that depend on meaning.
+
+Harper also runs in far more places: browser extensions, VS Code, Obsidian, Neovim, WordPress, and a macOS desktop app (in beta at the time of writing). It supports more English variants too (US, UK, Canadian, Australian, Indian; Meboki does US and UK).
+
+**Pick Harper** if you want free, instant and lightweight, you work mostly in a browser or code editor, or you're on Windows or Linux. **Pick Meboki** if you want fixes that understand context in every Mac app. They don't conflict, so you can run both: Harper underlining as you type, Meboki on the hotkey.
+
+## Meboki vs Refine
+
+[Refine](https://refine.sh/) is the closest app to Meboki, and in some ways it's ahead.
+
+Like Meboki, Refine runs a local AI model on your Mac by default and offers optional bring-your-own-key cloud models. It's a one-time purchase (around $38 for one Mac at the time of writing) with a free tier. It works in Mac apps that expose text through Accessibility (Mail, Messages, Slack, Notion, Word and more) and has a floating editor for apps that don't.
+
+Where Refine is stronger:
+
+- **Languages.** Refine supports 36 languages. Meboki checks English only. If you write in German or Spanish too, that settles it.
+- **Maturity.** Refine has been around longer and has a bigger user base.
+
+Where Meboki differs:
+
+- **It's open source.** Refine is closed source. With a privacy tool, "trust us" and "read the code" aren't the same thing.
+- **Model choice.** Meboki lets you pick from several local models, including a smaller one for 8 GB Macs. Refine recommends 16 GB of RAM.
+- **Free mode.** Meboki's free mode keeps the full AI check on a hotkey after the trial.
+
+Prices are close, so the choice mostly comes down to languages versus open source.
+
+## Grammarly competitors at a glance
+
+| | Grammarly | Harper | Refine | Meboki |
+|---|---|---|---|---|
+| How it checks | Cloud AI | Rules | Local AI | Local AI |
+| Text leaves your device | Yes | No | No (unless you add a key) | No (unless you add a key) |
+| Works offline | No | Yes | Yes | Yes |
+| Open source | No | Yes (Apache-2.0) | No | Yes (GPL-3.0) |
+| Price | Free plan; Pro $30/mo or $144/yr | Free | Free tier; ~$38 once | Free mode; $39 once |
+| Languages | English (+ some translation) | English | 36 | English |
+| Platforms | Mac, Windows, mobile, web | Browsers, editors, macOS (beta) | Mac | Mac (Apple Silicon) |
+| Tone and rewrites | Yes | No | Yes | No |
+
+## Where Meboki falls short
+
+Since this is meant to be honest, here's what Meboki doesn't do:
+
+- **Mac only, and Apple Silicon only** (macOS 14 or later). No Windows, iPhone or Android.
+- **English only.**
+- **No tone detection, rewrites or AI writing.** It fixes grammar, spelling and punctuation. If you want Grammarly's rewrite features, this isn't that.
+- **It's slower than rules.** About a second per paragraph, not milliseconds.
+- **Small local models aren't as good as the big cloud ones.** In the developer's published benchmark of 401 grammar cases, the best local models got roughly 86–90% of a set of tricky cases exactly right, while cheap cloud models got about 95–96%. For everyday email and chat, that's plenty. For a book manuscript, you may want a cloud model on top.
+- **It's young.** Some apps behave oddly with any Accessibility-based checker, and edge cases are still being fixed release by release.
+
+## So, what's the best Grammarly alternative?
+
+It depends on what's pushing you away from Grammarly:
+
+- **You want free and fast, and don't mind rules:** Harper.
+- **You write in several languages and want local AI:** Refine.
+- **You want an open-source grammar checker with local AI on your Mac, a usable free mode, and no subscription:** Meboki.
+- **You need tone, rewrites, Windows or your phone:** honestly, Grammarly is still the best at those.
+
+If privacy is your main reason, any of the local options is a big step up: your writing stays on your own computer. You can try [Meboki](https://meboki.com/) free for 7 days with no account, and the [source code is on GitHub](https://github.com/mebokihq/meboki) if you'd like to read it first.
