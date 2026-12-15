@@ -1,0 +1,103 @@
+---
+title: "Forel for Mac Review — The Trouble With download.pdf"
+summary: "Three PDFs, two phrases, one receipt. A closer look at Forel’s live rule previews, Finder tags, and when its on-device OCR is worth paying for."
+date: "2026-12-15"
+tags: ["application"]
+draft: false
+authors: ['default']
+---
+
+The university paid for your hotel. You paid the conference registration fee. Somewhere in Downloads is the one receipt you need to get your money back.
+
+The three most recent files are `download.pdf`, `download (1).pdf`, and `download (2).pdf`.
+
+For three files, I’d just hit the space bar and use Quick Look. Now imagine doing the paperwork for everyone in your research group after a weeklong conference.
+
+[Forel](https://forel-app.github.io/) is an open-source Mac app that watches folders and applies rules you write. It can read text inside a PDF, add a Finder tag, rename the file, and move it into a folder. The feature that makes me want to give it access to Downloads is a small panel called **Matching Files**. It lets you catch a mistake while you’re still writing the rule.
+
+## A receipt and a very convincing impostor
+
+My first instinct would be to look for PDFs containing the phrase `Registration receipt`.
+
+There’s a small bug in that rule. The university’s travel checklist says “Registration receipt required for conference fees.”
+
+I made three sample PDFs, extracted their text with `pdftotext`, and checked how far a second phrase would get me.
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Sample PDF</th>
+      <th scope="col">Registration receipt</th>
+      <th scope="col">Amount paid</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Conference receipt</th>
+      <td>Yes</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <th scope="row">Travel checklist</th>
+      <td>Yes</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <th scope="row">Hotel bill</th>
+      <td>No</td>
+      <td>Yes</td>
+    </tr>
+  </tbody>
+</table>
+
+Either phrase alone picks up an extra document. Requiring both leaves just the conference receipt.
+
+Forel’s [rule editor](https://github.com/lab421/forel/releases/tag/v1.2.0) updates the list of matching files as you edit. In a wide window, that list sits beside the conditions. Add the second phrase and you can check whether the travel checklist drops out of the results while the receipt stays put.
+
+As a software engineer, I love this part. Those three files are a tiny test suite. If I loosen the rule next month to accommodate a different receipt format, I’ll know exactly which two files to watch for.
+
+<details>
+  <summary>Try the receipt rule in Forel Free</summary>
+
+  1. Add a folder containing a few sample documents to **Watched Folders** and choose **New Rule**.
+  2. Require all three conditions to match. Set the extension to `pdf` and add two **Contents** conditions, one containing `Registration receipt` and the other containing `Amount paid`.
+  3. Choose **Add Tag** and enter `To Claim`. Check the **Matching Files** list for anything unexpected.
+  4. Save the rule and use **Dry Run** to preview the planned changes. Choose **Run Now** when you’re ready to tag the existing files.
+
+</details>
+
+Once I trusted the rule, I’d add a second action to move the tagged receipt out of Downloads and into a conference folder that Forel doesn’t watch. A receipt might belong there for years and need reimbursement for only a week. When the money comes through, I can remove the `To Claim` tag in Finder and leave the file exactly where it is.
+
+## Why Forel needs two previews
+
+**Matching Files** previews the first action a rule would take. In our example, that’s the tag. To check where the receipt will end up, use **Dry Run**. It previews the folder’s rules together without changing the files.
+
+I’d like to see the final destination right beside each match in the editor, especially when it depends on a date. Forel can file documents under a path like `~/Expenses/{year}/{month}`. Those folders follow the file’s creation date. Download a December receipt again in January and you may end up looking for it in the wrong year.
+
+There’s a good reason to favor the built-in actions, too. Forel keeps a history and can undo supported changes. A [custom script](https://github.com/lab421/forel#quick-start) gives you more freedom, but Dry Run can’t predict the names your script will produce, and Forel can’t reverse its work.
+
+## A small Mac detail I love
+
+Forel [1.2.2](https://github.com/lab421/forel/releases/tag/v1.2.2) adds a dedicated **Screenshot** condition. Imagine you’re writing a blog post about a bug. Your desktop holds a dozen screenshots and one carefully edited illustration, all saved as PNGs.
+
+A rule based on the extension sweeps up the illustration, too. A rule based on the word “Screenshot” depends on how macOS names the file. Forel can identify a screenshot even after you rename it to `checkout-bug.png`, regardless of the language your Mac uses.
+
+That’s the first rule I’d recommend to most people. Forel even includes a starter recipe for filing screenshots by month. You can switch the rule off from the menu bar while you’re working on a post.
+
+## Is Forel Pro worth it?
+
+I turned the sample receipt into an image-only PDF and ran the same text check again. I could still read every word on the page. This time, `pdftotext` returned nothing.
+
+That’s the most useful distinction between [Free and Pro](https://forel-app.github.io/#pricing). Free can search PDFs that already contain text. Pro adds optical character recognition, or OCR, so it can also look for words in scans and photos. The [documented OCR limit](https://github.com/lab421/forel#content-matching) is 20 pages per PDF. That’s plenty for a taxi receipt, though I’d split up a month’s worth of scans before relying on a match near the end.
+
+According to [Forel’s privacy policy](https://forel-app.github.io/privacy.html), matching and OCR run on your Mac. Forel keeps rules and history locally and collects no usage telemetry. Pro activation does send a device identifier and your Mac’s name to the licensing service. Any scripts or Shortcuts you add can contact other services, too.
+
+**Free** covers two watched folders and 300 processed files per calendar month. You can write as many rules as you like. Tagging, renaming, and moving a file in a single run uses one slot. Dry Run uses none. The catch comes on day one, when a single pass through an old Downloads folder could use up the entire month’s allowance.
+
+**Pro** removes both limits and adds imports into Photos, Music, and TV. Forel’s developer, Lionel Guichard, [launched Pro at $15](https://github.com/lab421/forel/discussions/75). A [single payment](https://forel-app.github.io/terms.html) covers the app and future updates. There’s no Pro trial, which is a shame for anyone who’d like to see how well OCR handles a crumpled receipt before buying.
+
+## The verdict
+
+I’d [download Forel Free](https://github.com/lab421/forel/releases) for a Mac that regularly fills up with screenshots or receipts. It runs on Intel and Apple silicon Macs with macOS 14 Sonoma or later. I’d pay for Pro if the scanner were the busiest device in my office. If the occasional mystery PDF is the whole problem, the space bar still wins.
+
+If you try Forel, give your first rule one file it should pick up and another that could fool it. In this example, the file I care most about is the travel checklist. I want to see it disappear from the preview while it’s still sitting safely in Downloads.
