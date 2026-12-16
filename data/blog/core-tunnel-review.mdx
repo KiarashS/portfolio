@@ -1,0 +1,95 @@
+---
+title: "Core Tunnel review for Mac users tired of typing ssh -L"
+summary: "Core Tunnel from Codinn turns OpenSSH port forwards into saved profiles that connect at launch, come back after sleep, and live in the menu bar. Here's what it does well, where it falls short, and which version to buy."
+date: "2026-12-16"
+tags: ["application"]
+draft: false
+authors: ['default']
+---
+
+If your day starts with `ssh -L 5432:db.internal:5432 bastion` and a second terminal tab for the staging admin panel, you already know the problem Core Tunnel solves. The commands aren't hard. Remembering them, keeping them alive through Wi-Fi drops and lid closes, and noticing when one has quietly died is the tedious part.
+
+Core Tunnel stores each tunnel as a profile, connects it when the app launches, reconnects it after the network blips or the Mac wakes, and puts the whole list in the menu bar. It's built by Codinn Technologies, a small developer that has been making SSH tools for the Mac for years (SSH Proxy, Core Shell, and an earlier app called SSH Tunnel that Core Tunnel replaced).
+
+## At a glance
+
+| | |
+| --- | --- |
+| Developer | Codinn Technologies Co., Ltd. |
+| Version reviewed | 5.2.2 |
+| Requirements | macOS 15.0 or later |
+| Download size | About 8 MB |
+| Languages | English, Simplified Chinese |
+| Where to get it | [codinn.com](https://codinn.com/tunnel/) (DMG), Mac App Store, Setapp |
+| Free tier | 1 host, no time limit |
+| Premium | $9.99 / 1 year, $29.99 / 4 years, $99.99 lifetime (App Store pricing) |
+| Privacy label | Data Not Collected |
+
+## It's OpenSSH with a front end
+
+Core Tunnel doesn't ship its own SSH implementation. It drives OpenSSH, so the forwarding types are the ones you already use from the command line: local (`-L`), remote (`-R`), and dynamic (`-D`, which gives you a SOCKS proxy on a local port). Agent forwarding, certificates, and ProxyJump are supported, so a tunnel through a bastion to a private host is a normal profile and not a workaround.
+
+That design choice matters more than any single feature. When something misbehaves, the behavior is OpenSSH's behavior, and the fix is usually an SSH directive you can look up. The app reads your existing `ssh_config`, so hosts you've already defined don't need to be re-entered.
+
+The advanced options editor is where this pays off. Every host gets a per-profile editor for raw OpenSSH directives (`ServerAliveInterval`, `Compression`, `ExitOnForwardFailure` and so on), and each one comes with contextual help pulled from the SSH documentation. You stop flipping to `man ssh_config` in another window.
+
+## Authentication covers the awkward cases
+
+Password and key auth are the easy part. Core Tunnel also works with GnuPG Agent, with one-time codes from Authy and Google Authenticator, and with smart cards through OpenSC, which covers YubiKey and Nitrokey. If your company's bastion requires a hardware key, this is one of the few GUI tunnel managers that will talk to it.
+
+Passwords and key passphrases can go into the macOS Keychain. That's opt-in per host, so you can leave a production key unstored and get prompted every time.
+
+## The menu bar and reconnect logic are the reason to buy it
+
+Most of the time Core Tunnel is a menu bar icon. From there you can see which tunnels are up and start or stop any of them without opening the main window.
+
+Reconnection is automatic after a network failure or after the Mac wakes from sleep, and any profile can be set to connect when the app starts. Put the app in Login Items and your tunnels are up before you've opened a browser. This is the part that's genuinely annoying to build yourself with `autossh` and a launchd plist, and it's the part Core Tunnel handles without configuration.
+
+Tags organize the list once it grows. You drag a tunnel onto a tag to file it, which is fine for a dozen tunnels and probably necessary past fifty.
+
+## App Store or direct download?
+
+Codinn sells Core Tunnel in three places, and they aren't identical.
+
+The App Store version runs under Apple's sandbox rules. Codinn's own comparison page says that build historically couldn't reach authentication agents like `ssh-agent` and `gpg-agent`, couldn't reuse `~/.ssh/config` or `known_hosts`, and couldn't use directives such as `ProxyCommand`, `IdentityFile`, `ControlMaster`, and `LocalCommand`. That page was written around version 3.8.6, and the current App Store listing does say the app reads `ssh_config`, so some of those limits may have loosened. I couldn't confirm which ones.
+
+The practical advice holds either way: if your setup depends on `ProxyCommand`, an agent, or a hand-tuned SSH config, download the DMG from codinn.com. If you just forward a few ports with a key file, the App Store build is fine, and Codinn says an App Store Premium license can be moved to the direct version later.
+
+Licensing also differs. A direct license covers one Mac by default, with extra devices sold separately. An App Store license follows your Apple ID. Only the direct store offers volume licensing for businesses. Setapp subscribers get the app as part of that subscription.
+
+## Pricing
+
+The free Basic tier never expires, but it's limited to one host. That's enough to judge whether the app fits; it isn't enough for anyone with a real tunnel list.
+
+| License | Price | Per year |
+| --- | --- | --- |
+| Basic | Free | 1 host only |
+| Premium, 1 year | $9.99 | $9.99 |
+| Premium, 4 years | $29.99 | $7.50 |
+| Premium, lifetime | $99.99 | Breaks even with the annual plan in year 10 |
+
+Premium unlocks unlimited connections, import and export of profiles, sync of hosts and tags across your Macs via iCloud, automation (Codinn's site lists AppleScript and Automator; the current App Store description lists Shortcuts), and priority support.
+
+Premium is time-limited, and version 5.2.2 added colored warnings for licenses that have expired or will expire within 30 days. Neither Codinn's site nor the App Store listing says what happens to your tunnels after Premium lapses, which is worth asking before you buy a one-year license. For most people the 4-year license is the sensible buy.
+
+## What could be better
+
+The documentation is thin. The app's built-in help and Codinn's community forum are the main resources, and an App Store reviewer made the same complaint. You'll lean on your existing SSH knowledge.
+
+Older reviews mention having to reinstall a helper component by hand after updates. Codinn dropped that helper from the App Store build in 3.8.6, so it shouldn't affect current users, but it explains some of the mixed ratings you'll see.
+
+Recent releases have been mostly fixes: 5.2.1 fixed a hang when iCloud doesn't respond, and 5.2.2 fixed a bug where Premium auto-connect profiles didn't all connect at launch. Both were the kind of bug that hits exactly the users the app is for, and both were patched quickly.
+
+The macOS 15 requirement leaves out anyone still on Sonoma or earlier.
+
+There's also no Windows or Linux version, so a team on mixed machines can't share one tool.
+
+## Who it's for
+
+Core Tunnel fits developers and sysadmins who keep several long-lived forwards open: database access through a bastion, internal dashboards, a SOCKS proxy for a remote network. It's most useful when you use hardware keys or ProxyJump chains, because that's where hand-rolled scripts get fragile.
+
+If you open one tunnel a week, the free tier or a line in `~/.ssh/config` with `LocalForward` will do. If you already run `autossh` under launchd and it works, Core Tunnel won't give you new capabilities, only a status view and less maintenance.
+
+## Verdict
+
+Core Tunnel doesn't try to replace OpenSSH, and that's why it works. You get your existing SSH setup with a menu bar, sensible reconnect behavior, and per-host settings you can edit without guessing directive names. The free tier is too tight to live on, the docs are sparse, and the App Store build may cost you features you need, so buy the direct version if you're unsure. At $7.50 a year on the 4-year license, it's cheap for something that removes a daily chore.

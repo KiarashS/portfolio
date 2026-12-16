@@ -1,0 +1,100 @@
+---
+title: "Edist review, a native Mac editor for Typst"
+description: "Edist puts the Typst compiler, a live PDF preview and a Typst-aware editor into one native macOS app, sold for a one-time price. What it does well, and where it falls short."
+date: "2026-12-16"
+tags: ["application"]
+draft: false
+authors: ['default']
+---
+
+Typst is the markup-based typesetting system that a growing number of academics, engineers and technical writers now pick instead of LaTeX. The syntax is readable, compiles are fast, and error messages make sense. The question has always been where to write it. Most people use the official web app, which needs a connection and an account, or VS Code with the Tinymist extension, which works well but means living inside VS Code.
+
+Edist is a third answer. It is a Mac-only editor, written by solo developer Jules Le Prince, that ships with the whole Typst toolchain inside the app. You download it, open a `.typ` file, and start writing. There is no separate Typst install, no extension to configure, and no Electron underneath.
+
+The developer announced it on the Typst forum on June 29, 2026, version 1.0 reached the Mac App Store on July 22, and the current release is 1.5, from November 10.
+
+## The short version
+
+If you write Typst alone, on a Mac, and you'd rather not use VS Code or a browser tab, Edist is the most complete option available right now. If you co-write documents with other people in real time, it is the wrong tool, and the developer says so himself: in his forum announcement he wrote that Edist is meant for offline editing without collaboration, and is not meant to replace the official web app.
+
+## The editor
+
+Syntax highlighting comes from Typst's own parser, so it understands the language rather than guessing at it with regular expressions. Completion is context-aware. It offers functions, parameters, fonts, labels, file paths and packages while you're in code, and stays quiet while you're writing prose. That second part matters more than it sounds. An editor that pops up suggestions in the middle of a paragraph gets turned off within a day.
+
+Label completion is a good example of the care here. Type `@equa` and Edist suggests `equation1`, with a preview of what that label points to.
+
+Errors show up inline as you type, with Typst's message attached, plus a separate error panel for longer projects. Spell checking uses the macOS system checker, in whatever languages you've enabled in System Settings.
+
+There are Vim bindings for people who need them, find and replace, formatting shortcuts for bold and italic, editor themes, and a few purely cosmetic touches: an animated caret, rounded selections, and an optional typing sound.
+
+## Preview and sync
+
+The PDF preview recompiles as you type. There is no save step and no compile button.
+
+Sync runs both ways. Click text in the PDF and the editor jumps to the source line. Edit a section and the preview scrolls to it and highlights it. The preview can also be popped out into its own floating window, which is useful on a second display, and since 1.3.5 you can choose which side of the window the editor and preview sit on. Version 1.5 added a dark preview mode.
+
+Multi-file projects have one caveat. On the forum, an early user had trouble getting sync to work with a `main.typ` that pulled in chapters through `#include`. The fix is to lock the preview to the main file and use the sync button, which the same user called hard to find. It works, but it isn't obvious.
+
+## Packages, fonts and citations
+
+Importing a package from Typst Universe downloads it automatically. Local packages work too. You can start a document from a community template or one of your own.
+
+Every font installed on your Mac is available without configuration, which removes one of the more annoying steps in setting up Typst elsewhere.
+
+For citations, there's a built-in BibTeX library editor, and 1.5 added Zotero integration, still labelled beta. For anyone writing papers or a thesis, the Zotero link may be the most important feature in the app, so it's worth watching how it matures.
+
+Files on disk are watched, so edits made in another tool or by a `git pull` show up in Edist without reopening anything.
+
+## Handwritten symbols
+
+This is the feature people mention first. Draw a symbol, such as an integral sign, with the trackpad or mouse, and Edist offers matching Typst symbols to insert. There's also a searchable math symbol panel. If you've ever hunted through a symbol table for the name of a glyph you can picture but not spell, this solves that problem directly. Johannes_Rexx, one of the first users to reply on the forum, singled out the symbols pane and drawing lookup as highlights.
+
+Version 1.4 also added a built-in Typst reference and quick help, so you can look up a function without leaving the app.
+
+## AI agents through MCP
+
+Edist includes an MCP server. Claude, ChatGPT and other agents that speak the Model Context Protocol can read, edit and compile the project you have open. In practice this means you can ask an assistant to fix a broken table or restructure a section, and it works on the actual files and sees the compiler output, instead of you copying code back and forth.
+
+The website doesn't explain how to connect an agent, so expect to work that part out yourself.
+
+## What's missing
+
+Collaboration is absent by design. There's no shared editing and no comments.
+
+There's no iCloud sync either. A user asked for it on the forum in July and the developer agreed it would be a good addition, but it hasn't shipped.
+
+The licence covers one active Mac. If you work on a laptop and a desktop, you pay twice. The same forum user who asked for iCloud called this expensive across three machines. The developer replied that batch pricing was planned once the launch offer ended, but the website still lists single-device licences only.
+
+The website and App Store listing only mention PDF export. If you need PNG, SVG or HTML output, which the Typst command-line tool can produce, check before buying.
+
+It's Mac only, and needs macOS 15 or later. Owners of older Macs stuck on Sonoma are out.
+
+Finally, it's young. The App Store page doesn't have enough ratings yet to show a score, and early forum feedback found real bugs (opening `.typ` files from Finder's "Open With" menu didn't work at first). That one was fixed within a day, which says something good about how the app is maintained, but you should expect some rough edges.
+
+## Price
+
+There's a 7-day trial with everything unlocked and no credit card or account required. After that it's a one-time purchase: €15 plus tax bought directly through the website, or $22.99 through the Mac App Store, where the licence follows your Apple Account. Updates are included for the life of the licence. There's no subscription.
+
+People who contribute to Typst itself can email the developer for a free licence.
+
+The App Store privacy label says the app collects no data.
+
+## Specs
+
+| | |
+| --- | --- |
+| Developer | Jules Le Prince |
+| Current version | 1.5 (November 10, 2026) |
+| Requirements | macOS 15 or later, Apple silicon or Intel |
+| Size | 55.9 MB |
+| Interface languages | English, French, German, Spanish, Italian, Portuguese, Dutch |
+| Price | €15 direct (excl. tax), $22.99 Mac App Store, 7-day free trial |
+| Licence | One active Mac, lifetime updates |
+| Data collection | None, per the App Store privacy label |
+| Support | support@edist.app |
+
+## Verdict
+
+Edist does one thing: it makes writing Typst on a Mac feel like using a Mac app. The compiler is built in, the preview keeps up, completion knows when to stay out of the way, and the handwritten symbol lookup is a feature no other Typst editor has. For €15, with no subscription, it's easy to justify if Typst is part of your regular work.
+
+Skip it if you need real-time collaboration, work across several Macs and don't want to pay per machine, or are happy in VS Code with Tinymist. Everyone else should take the free week. It's enough time to know.
